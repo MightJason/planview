@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>planview: read Postgres query plans</title>
+<meta name="description" content="Paste EXPLAIN ANALYZE output from PostgreSQL and see where the time goes.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%233355ff'/><text x='16' y='22' text-anchor='middle' font-family='Arial' font-weight='700' font-size='15' fill='white'>pv</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>planview</h1>
+    <p>Paste the output of <code>EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON)</code> from PostgreSQL. You'll see which steps the time actually went to, and the usual problems get flagged. Everything runs in your browser; nothing is uploaded.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="input">
+    <div class="examples">
+      <span>Try an example:</span>
+      <span id="example-buttons"></span>
+    </div>
+    <textarea id="plan" spellcheck="false" placeholder='[ { "Plan": { "Node Type": "Seq Scan", ... } } ]'></textarea>
+    <div class="actions">
+      <button id="go" class="primary">Analyze</button>
+      <button id="clear">Clear</button>
+      <span id="error" role="alert"></span>
+    </div>
+  </section>
+
+  <section id="out" hidden>
+    <div class="summary" id="summary"></div>
+    <div class="cols">
+      <div>
+        <h2>Plan</h2>
+        <p class="legend">Bars show time spent in each step itself, not counting the steps under it. Click a step for its details.</p>
+        <div id="tree"></div>
+      </div>
+      <aside>
+        <h2>Findings</h2>
+        <ol id="issues"></ol>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  Made by <a href="https://mightjason.github.io">Jason Cheng</a> | <a href="https://github.com/MightJason/planview">Source</a>
+</footer>
+
+<script type="module" src="src/app.js"></script>
+</body>
+</html>

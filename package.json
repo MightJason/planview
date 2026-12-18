@@ -1,0 +1,11 @@
+{
+  "name": "planview",
+  "version": "1.0.0",
+  "description": "Read PostgreSQL EXPLAIN ANALYZE plans in the browser",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node --test test/"
+  },
+  "license": "MIT"
+}
